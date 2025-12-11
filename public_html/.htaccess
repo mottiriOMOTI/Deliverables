@@ -1,0 +1,9 @@
+AuthType basic
+AuthName "Auth"
+AuthUserFile /var/www/.htpasswd
+Require valid-user
+
+AddDefaultCharset UTF-8
+
+
+

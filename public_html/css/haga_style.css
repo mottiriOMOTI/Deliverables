@@ -1,0 +1,496 @@
+@charset "UTF-8";
+/* CSS ドキュメント */
+
+.bi {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  background: #000080;
+}
+
+body {
+  font-family: "Arial", sans-serif;
+}
+
+/*
+ * Sidebar
+ */
+
+.sidebar .nav-link {
+  font-size: .875rem;
+  font-weight: 500;
+}
+
+.sidebar .nav-link.active {
+  color: #2470dc;
+}
+
+.sidebar-heading {
+  font-size: .75rem;
+}
+
+/*
+ * Navbar
+ */
+
+.navbar-brand {
+  padding-top: .75rem;
+  padding-bottom: .75rem;
+}
+
+
+
+.b-divider {
+	width: 100%;
+	height: 3rem;
+	background-color: rgba(0, 0, 0, .1);
+	border: solid rgba(0, 0, 0, .15);
+	border-width: 1px 0;
+	box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
+}
+
+.contents {
+    flex: 1 0 0%;
+    padding: 2rem 1.5rem;
+}
+
+.table-bordered td,
+.table-bordered th {
+	vertical-align: middle !important;
+}
+.table-bordered th {
+    background: #CDDAE5;
+}
+
+.table td,
+.table th,
+.form-control,
+.form-check-input,
+.form-select {
+    border: 1px solid rgba(0,0,0,0.7);
+}
+
+.custom-header {
+    background-color: #8dffd3; /* 水色に変更 */
+}
+
+div.PageText h5{
+  text-align: center;
+  font-size: 60px;
+}
+
+div.Right_tume{
+  font-size: 50px;
+  padding-right: 5px;
+  justify-content: start;
+  display: flex;
+}
+
+.HeaderButton {
+  display: flex;
+  justify-content: center;           /* ← これが中央揃えのポイント */
+  background-color: hsl(159, 100%, 86%);
+  font-size: 25px;
+  list-style: none;
+  margin: 0 auto;                    /* 追加: autoで中央寄せサポート */
+  padding: 5px 0px;
+  font-size: 30px;
+}
+
+
+.HeaderButton li {
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* 各要素の間に縦線を表示 */
+.HeaderButton li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0%;
+  height: 100%;
+  width: 1px;
+  background-color: #ffffff; /* 黒い縦線 */
+}
+
+/* リンクも中央揃えに */
+.HeaderButton li a {
+  display: block;
+  text-align: center;
+}
+
+.SiteIcon img {
+  width: auto;
+  height: auto;
+  max-width: 300px;
+}
+
+.MainHeader {
+  display: flex;
+  justify-content: space-between; /* 左右に分ける */
+  align-items: center;            /* 上下中央揃え */
+  padding: 0px 1rem;
+}
+
+
+
+.Right_tume {
+  display: flex;
+  align-items: end;
+  gap: 1rem; /* 検索と画像の間にスペース */
+  font-size: 25px;
+}
+
+.user-icon {
+  width: 120px;   /* 必要に応じて数値を変更 */
+  height: auto;   /* アスペクト比を維持 */
+}
+
+
+.search-form img{
+  width: auto;
+  height: auto;
+  max-width: 50px;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  background-color: #ccc; /* 条件1：灰色背景 */
+  border-radius: 5px;
+  padding: 5px;
+  margin-right: 10px;
+}
+
+.search-box {
+  border: none;
+  outline: none;
+  background-color: transparent;
+  padding: 5px;
+  width: 150px;
+}
+
+.search-box::placeholder {
+  color: #666; /* 条件2：薄い文字色 */
+}
+
+.search-button {
+  border: none;
+  background: none;
+  padding: 0 5px;
+}
+
+.HeaderButton {
+  background-color: #5effe4;
+
+}
+
+
+/*
+  Index.php
+*/
+
+.carousel-inner img {
+  height: 500px; /* 任意の高さに調整 */
+  object-fit: cover;
+}
+
+.carousel-indicators [data-bs-target] {
+  background-color: #bbb; /* 非アクティブ（薄め） */
+}
+.carousel-indicators .active {
+  background-color: #ffffff; /* アクティブ（黒） */
+}
+
+
+div.PageText {
+  text-align: center; /* 中央揃えにする */
+}
+
+div.PageText h5 {
+  font-size: 60px;
+  display: inline-block;         /* テキスト幅だけ下線を表示 */
+  border-bottom: 5px solid #000; /* 下線 */
+  padding-bottom: 10px;          /* テキストと線の間に余白 */
+}
+
+.image-row {
+  display: flex;
+  justify-content: space-between; /* 均等に間隔 */
+  align-items: center;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.image-item {
+  text-align: center;
+  flex: 1;
+  margin: 0 10px; /* 左右に余白 */
+}
+
+.image-item img {
+  width: auto; /* 親要素に合わせて横幅を100%にする */
+  max-width: 450px; /* 最大幅を指定 */
+  height: auto; /* アスペクト比を維持しつつ高さを調整 */
+}
+
+.caption {
+  font-size: 12px;
+  color: #555;
+  margin-top: 5px;
+}
+
+.custom-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  display: inline-block;
+  text-align: center;
+  font-size: 25px; /* ← ここを変更 */
+}
+
+
+.custom-list li {
+  margin: 5px 0;
+}
+
+.custom-list a {
+  text-decoration: none;
+  color: #198754; /* Bootstrapのlink-success色に合わせています */
+}
+
+
+
+/*
+  Ranking.php
+*/
+
+.sacred.place {
+  margin: 0;
+  font-family: sans-serif;
+}
+
+ .ranking-section-sacred-line{
+      border-bottom: 2px solid #333;
+      padding-bottom: 5px;
+    }
+
+    .ranking-section-sacred{
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .ranking-item-sacred {
+      display: flex;
+      align-items: center;
+      background-color: white;
+      margin: 20px 0;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .rank-number-sacred{
+      font-size: 28px;
+      font-weight: bold;
+      color: #ff6600;
+      margin-right: 20px;
+      width: 50px;
+      text-align: center;
+    }
+
+    .anime-info-sacred{
+      display: flex;
+      align-items: center;
+    }
+
+    .anime-info-sacred img {
+      width: 150px; 
+      height: auto;
+      margin-right: 20px;
+      border-radius: 8px;
+    }
+
+    .anime-title-sacred{
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+
+
+.ranking-section-sacred-line{
+      border-bottom: 2px solid #333;
+      padding-bottom: 5px;
+    }
+
+    .ranking-section-sacred{
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .ranking-item-sacred {
+      display: flex;
+      align-items: center;
+      background-color: white;
+      margin: 20px 0;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .rank-number-sacred{
+      font-size: 28px;
+      font-weight: bold;
+      color: #ff6600;
+      margin-right: 20px;
+      width: 50px;
+      text-align: center;
+    }
+
+    .anime-info-sacred{
+      display: flex;
+      align-items: center;
+    }
+
+    .anime-info-sacred img {
+      width: 150px; 
+      height: auto;
+      margin-right: 20px;
+      border-radius: 8px;
+    }
+
+    .anime-title-sacred{
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+
+/*
+  mypage.php
+*/
+
+
+  .layout {
+    display: flex;
+    background: #ccffcc;
+    padding: 30px;
+  }
+  .sidebar {
+    width: 200px;
+    background-color: #004466;
+    color: white;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin: 10px 0;
+    padding: 8px;
+    border-bottom: 1px solid #ffffff33;
+  }
+  .sidebar a.active,
+  .sidebar a:hover {
+    background-color: #006699;
+  }
+  .main-content {
+    flex-grow: 1;
+    padding: 50px;
+    background: #ffffff;
+    border-radius: 10px;
+    margin-left: 20px;
+  }
+  .avatar {
+  width: 80px;
+  height: 80px;
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 50%;
+  margin: 0 auto;
+  font-size: 40px;
+  line-height: 80px;
+  font-weight: bold;
+  text-align: center;
+  overflow: hidden; /* はみ出し防止 */
+}
+
+.avatar img {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: block;
+  margin: auto;
+  object-fit: cover;
+}
+
+  .username {
+    font-size: 20px;
+    margin: 10px 0;
+    text-align: center;
+  }
+  .content-box {
+    display: none;
+    margin-top: 20px;
+  }
+  .content-box.active {
+    display: block;
+  }
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .tab {
+    padding: 8px 16px;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .tab.active {
+    border-bottom: 3px solid black;
+  }
+  .tab-content {
+    display: none;
+    margin-top: 20px;
+  }
+  .tab-content.active {
+    display: block;
+  }
+  .login-msg {
+    margin-top: 30px;
+    font-size: 14px;
+  }
+  .login-msg a {
+    color: blue;
+    text-decoration: underline;
+  }
+
+    /* ボタン */
+button[type="submit"] {
+    background-color: #000000;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    margin-top: 20px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover {
+    background-color: #131314;
+}
+
+/*
+  fotter
+*/
+footer{
+  background-color:rgb(221, 255, 129);
+}

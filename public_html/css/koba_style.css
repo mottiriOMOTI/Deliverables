@@ -1,0 +1,349 @@
+@charset "UTF-8";
+/* CSS ドキュメント */
+
+/*
+news
+*/
+.news-section {
+  max-width: 1000px;
+  margin: 0 auto 60px auto;  /* 下のmarginを追加 */
+  position: relative;
+  padding: 20px;
+  font-family: sans-serif;
+  overflow: visible;
+}
+
+.news-title {
+  font-size: 58px;  /* 48pxから64pxに拡大 */
+  font-weight: 900;
+  color: #000;
+  position: relative;
+  z-index: 2;
+}
+
+.news-title span {
+  color: red;
+  font-size: 90px;  /* Nだけを大きく */
+  font-weight: 900; 
+}
+
+.news-background {
+  position: absolute;
+  font-size: 280px;
+  font-weight: bold;
+  color: rgba(0, 0, 0, 0.05);
+  top: -20px;
+  left: 50%;   /* 中央寄せのため */
+  transform: translateX(-50%);  /* 中央寄せ */
+  z-index: 0;
+  pointer-events: none;
+  white-space: nowrap;  /* 改行を防ぐ */
+}
+
+.news-container {
+  max-height: 300px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: transparent;  /* 透明に変更 */
+  border: none;
+  position: relative;
+  z-index: 1;
+}
+
+.news-item {
+  padding: 15px 0;
+  border-bottom: 1px dotted #333;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.news-date {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 4px;
+  font-weight: 900;
+}
+
+.news-content {
+  display: block;
+}
+
+/*
+news詳細
+*/
+.news-content a {
+  color: black;
+  text-decoration: underline;
+  transition: color 0.3s;
+}
+
+.news-content a:visited {
+  color: black;
+}
+
+.news-content a:hover,
+.news-content a:active {
+  color: black;
+  text-decoration: none;
+}
+
+/*
+メニューセクション
+*/
+.sections-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.content-area {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  text-decoration: none;
+  color: black;
+  font-family: 'Arial', sans-serif;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.content-area:hover {
+  transform: scale(1.02);
+}
+
+/* 斜めの背景パターン */
+.content-area::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+}
+
+.about-tab::before {
+  background: linear-gradient(135deg, #df7082 0%, #c8102e 100%);
+}
+
+.place-tab::before {
+  background: linear-gradient(135deg, #7cd3ff 0%, #4a90e2 100%);
+}
+
+.rank-tab::before {
+  background: linear-gradient(135deg, #e9ff92 0%, #b8e986 100%);
+}
+
+.inplace-tab::before {
+  background: linear-gradient(135deg, #ffb2e5 0%, #ff8cc8 100%);
+}
+
+.mypage-tab::before {
+  background: linear-gradient(135deg, #ffcb7e 0%, #ff9800 100%);
+}
+
+.content-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0 50px;
+  z-index: 2;
+}
+
+/* 左側のキャラクター画像 */
+.character-image {
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* 右側のテキスト */
+.content-text {
+  text-align: center;
+  color: black;
+  z-index: 3;
+}
+
+.content-area_title {
+  font-weight: bold;
+  font-size: 64px;
+  letter-spacing: 2px;
+  font-family: 'Arial Black', sans-serif;
+  color: black;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(255,255,255,0.3);
+}
+
+.content-area_desc {
+  font-size: 24px;
+  color: black;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.content-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.content-arrow::after {
+  content: "▶▶▶";
+  font-size: 20px;
+  color: black;
+}
+
+/* 偶数番目のセクションは逆配置 */
+.sections-wrapper > a:nth-child(even) .content-inner {
+  flex-direction: row-reverse;
+}
+
+.sections-wrapper > a:nth-child(even) .content-text {
+  text-align: center;
+}
+
+.sections-wrapper > a:nth-child(even) .content-arrow {
+  justify-content: center;
+}
+
+.sections-wrapper > a:nth-child(even)::before {
+  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+  .content-area {
+    height: 250px;
+  }
+  
+  .content-inner {
+    padding: 0 20px;
+  }
+  
+  .character-image {
+    width: 120px;
+    height: 150px;
+  }
+  
+  .content-area_title {
+    font-size: 36px;
+  }
+  
+  .content-area_desc {
+    font-size: 18px;
+  }
+}
+
+/*
+アニメーション（元のコードから保持）
+*/
+.anime-section {
+  position: relative;
+  height: 350px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.anime-section .triangle-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(-45deg, white 0 40%, red 40% 60%);
+  z-index: 0;
+}
+
+.anime-section.red .triangle-bg { background: repeating-linear-gradient(-45deg, white 0 40%, red 40% 60%); }
+.anime-section.lime .triangle-bg { background: repeating-linear-gradient(-45deg, white 0 40%, #ccff00 40% 60%); }
+.anime-section.blue .triangle-bg { background: repeating-linear-gradient(-45deg, white 0 40%, #00ccff 40% 60%); }
+.anime-section.yellow .triangle-bg { background: repeating-linear-gradient(-45deg, white 0 40%, #ffff00 40% 60%); }
+.anime-section.pink .triangle-bg { background: repeating-linear-gradient(-45deg, white 0 40%, #ffccff 40% 60%); }
+
+.anime-section .character-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 90px;
+  max-height: 90px;
+  height: auto;
+  z-index: 1;
+  transition: transform 0.4s ease;
+}
+
+.anime-section .character-image img {
+  width: auto;
+  height: 100%;
+  pointer-events: none;
+}
+
+.anime-section .text-block {
+  position: absolute;
+  top: 50%;
+  right: 5%;
+  transform: translateY(-50%);
+  z-index: 2;
+  text-align: right;
+  color: #000;
+}
+
+.anime-section .text-block h2 {
+  font-size: 48px;
+  font-weight: bold;
+}
+
+.anime-section .text-block p {
+  font-size: 18px;
+}
+
+.anime-section .arrow {
+  font-size: 24px;
+  margin-top: 10px;
+}
+
+.anime-section.active .character-image {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.anime-section.active .text-block {
+  animation: floatText 0.4s ease forwards;
+}
+
+@keyframes floatText {
+  0% { transform: translateY(-50%) translateX(0); }
+  100% { transform: translateY(-50%) translateX(-10px); }
+}
+
+/*
+画像アニメーション
+*/
+/* ホバー解除時のゆっくりとした戻りアニメーション */
+.content-area {
+  transition: transform 0.6s ease-in-out; 
+}
+
+.content-area .character-image {
+  transition: transform 0.8s ease-out; /* 戻る時はゆっくり */
+}
+
+.content-area:hover .character-image {
+  transition: transform 0.6s ease-in-out; /* ホバー時は通常速度 */
+}
+
+/* 通常のセクション（奇数番目）- 画像は左側、右にずれる */
+.content-area:hover .character-image {
+  transform: translateX(50px);
+}
+
+/* 偶数番目のセクション - 画像は右側、左にずれる */
+.sections-wrapper > a:nth-child(even):hover .character-image {
+  transform: translateX(-50px);
+}

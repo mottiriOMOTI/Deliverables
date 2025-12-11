@@ -1,0 +1,70 @@
+@charset "UTF-8";
+/* 石川のCSS ドキュメント */
+  .Creation_Content img {
+    max-height: 500px;
+    object-fit: contain;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+  .Creation_Content p {
+    margin-bottom: 16px;
+  }
+
+  .Creation_Content h2 {
+    margin-bottom: 32px;
+  }
+
+  .Creation_Content .nav-link {
+    display: inline-block;
+    margin-top: 24px;
+    color: #007bff;
+    text-decoration: none;
+  }
+
+  
+.sub-images-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.sub-image-wrapper {
+  width: calc((100% - 32px) / 3); /* 3列＋gap */
+  aspect-ratio: 16 / 9;
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.Creation_Content .title {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.Creation_Content .title h2 {
+  font-size: clamp(24px, 6vw, 200px);
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.2;
+}
+
+.Creation_Content .Header p {
+  font-size: 2rem;       /* ヘッダーは大きめ */
+  font-weight: bold;
+  white-space: pre-wrap;   /* 改行を維持 */
+  margin-bottom: 1rem;
+}
+
+.Creation_Content .Comment p {
+  font-size: 1.2rem;       /* コメントは少し小さめ */
+  white-space: pre-wrap;   /* 改行を維持 */
+  line-height: 1.6;
+}
